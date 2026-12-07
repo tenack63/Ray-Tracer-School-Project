@@ -1,0 +1,3 @@
+C:/Projects/Renderer/build/CMakeFiles/renderer.dir
+C:/Projects/Renderer/build/CMakeFiles/ALL_BUILD.dir
+C:/Projects/Renderer/build/CMakeFiles/ZERO_CHECK.dir

@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"C:/Projects/Renderer/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
