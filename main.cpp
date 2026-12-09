@@ -57,6 +57,8 @@ int main()
     world.add(make_shared<sphere>(point3(0, 1, -1.5), 0.5, material_cock));
     world.add(make_shared<sphere>(point3(0, -101, -1.5), 100, ground_material));
 
+    world = hittable_list(make_shared<bvh_node>(world));
+
     camera cam;
 
     cam.aspect_ratio      = 16.0 / 9.0;
