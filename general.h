@@ -28,6 +28,12 @@ inline double random_double(double min, double max)
     return min + (max - min)*random_double();
 }
 
+inline int random_int(int min, int max)
+{
+    return int(random_double(min, max+1));
+}
+
+//Don't move these. For some reason it breaks everything unless they're at the bottom
 #include "color.h"
 #include "ray.h"
 #include "interval.h"
