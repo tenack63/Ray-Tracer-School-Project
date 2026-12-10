@@ -28,7 +28,7 @@ class camera
 
             for (int j = 0; j < image_height; j++)
             {
-                std::clog << "\rScanlines remaining" << (image_height - j) << ' ' << std::flush;
+                std::clog << "\rScanlines remaining:  " << (image_height - j) << ' ' << std::flush;
                 for (int i = 0; i < image_width; i++)
                 {
                     auto pixel_center = pixel00_loc + (i * pixel_delta_u) + (j * pixel_delta_v);
@@ -45,7 +45,7 @@ class camera
                 }
             }
 
-            std::clog << "\rDone.               \n";
+            std::clog << "\rDone.                                                                        \n";
         }
 
     private:

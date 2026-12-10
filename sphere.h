@@ -6,12 +6,14 @@
 class sphere : public hittable
 {
     public:
+        // Stationary Sphere
         sphere(const point3& static_center, double radius, shared_ptr<material> mat) : center(static_center, vec3(0, 0, 0)), radius(std::fmax(0, radius)), mat(mat) 
         {
             auto rvec = vec3(radius, radius, radius);
             bbox = aabb(static_center - rvec, static_center + rvec);
         }
 
+        // Moving Sphere
         sphere(const point3& center1, const point3& center2, double radius, shared_ptr<material> mat) : center(center1, center2 - center1), radius(std::fmax(0, radius)), mat(mat) 
         {
             auto rvec = vec3(radius, radius, radius);
@@ -27,12 +29,9 @@ class sphere : public hittable
             auto a = r.direction().length_squared();
             auto b = dot(r.direction(), oc);
             auto c = oc.length_squared() - radius*radius;
-            auto discriminate = b*b - a*c;
 
-            if (discriminate < 0)
-            {
-                return false;
-            }
+            auto discriminate = b*b - a*c;
+            if (discriminate < 0) { return false; }
             
             auto sqrtd = std::sqrt(discriminate);
 
@@ -40,10 +39,7 @@ class sphere : public hittable
             if (!ray_t.surrounds(root))
             {
                 root = (b + sqrtd) / a;
-                if (!ray_t.surrounds(root))
-                {
-                    return false;
-                }
+                if (!ray_t.surrounds(root)) { return false; }
             }
 
             rec.t = root;

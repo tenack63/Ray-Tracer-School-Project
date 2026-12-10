@@ -54,9 +54,7 @@ void bouncing_spheres()
     world.add(make_shared<sphere>(point3(0, 0.5, -1.5), 0.5, material_cock));
     world.add(make_shared<sphere>(point3(0, 0.75, -1.5), 0.5, material_cock));
     world.add(make_shared<sphere>(point3(0, 1, -1.5), 0.5, material_cock));
-    world.add(make_shared<sphere>(point3(0, -101, -1.5), 100, ground_material));
-
-    world = hittable_list(make_shared<bvh_node>(world));
+    world.add(make_shared<sphere>(point3(0, -101, -1.5), 100, make_shared<lambertian>(checker)));
 
     camera cam;
 
@@ -104,5 +102,9 @@ void checkered_spheres()
 
 int main()
 {
-    bouncing_spheres();
+    switch(1)
+    {
+        case 1: bouncing_spheres(); break;
+        case 2: checkered_spheres(); break;
+    }
 }

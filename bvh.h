@@ -74,12 +74,12 @@ class bvh_node : public hittable
 
         static bool box_y_compare(const shared_ptr<hittable> a, const shared_ptr<hittable> b) 
         {
-            return box_compare(a, b, 0);
+            return box_compare(a, b, 1);
         }
 
         static bool box_z_compare(const shared_ptr<hittable> a, const shared_ptr<hittable> b) 
         {
-            return box_compare(a, b, 0);
+            return box_compare(a, b, 2);
         }
 };
 
