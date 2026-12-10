@@ -70,6 +70,6 @@ class image_texture : public texture
     
     private:
         rtw_image image;
-}
+};
 
 #endif
