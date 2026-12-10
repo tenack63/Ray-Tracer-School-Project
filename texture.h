@@ -86,6 +86,6 @@ class noise_texture : public texture
     private:
         perlin noise;
         double scale;
-}
+};
 
 #endif

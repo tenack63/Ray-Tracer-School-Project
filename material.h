@@ -103,6 +103,6 @@ class diffuse_light : public material
 
     private:
         shared_ptr<texture> tex;
-}
+};
 
 #endif
