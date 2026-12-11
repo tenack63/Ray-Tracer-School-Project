@@ -6,7 +6,7 @@
 class triangle : public hittable
 {
     public:
-        triangle(point3& origin, const vec3& u, const vec3& v, shared_ptr<material> mat): origin(origin), u(u), v(v) mat(mat) 
+        triangle(point3& origin, const vec3& u, const vec3& v, shared_ptr<material> mat): origin(origin), u(u), v(v), mat(mat) 
         {
             edge1 = u - origin;
             edge2 = v - origin;
@@ -24,21 +24,21 @@ class triangle : public hittable
 
         bool hit(const ray& r, interval ray_t, hit_record& rec) const override 
         {
-            if (dot(normal, r) > 0) { return false; }
+            if (dot(normal, r.direction()) > 0) { return false; }
 
-            vec3 ray_cross_edge2 = cross(r, edge2);
+            vec3 ray_cross_edge2 = cross(r.direction(), edge2);
             auto det = dot(edge1, ray_cross_edge2);
 
             if (abs(det) < 1e-8) { return false; }
             det = 1 / det;
 
-            vec3 s = r.origin - origin;
+            vec3 s = r.origin() - origin;
             rec.u = det * dot(s, ray_cross_edge2);
 
             if (!ray_t.contains(rec.u)) { return false; }
 
-            vec3 s_cross_e1 = cross(s, e1);
-            rec.v = det * dot(r, s_cross_e1);
+            vec3 s_cross_e1 = cross(s, edge1);
+            rec.v = det * dot(r.direction(), s_cross_e1);
 
             if (!ray_t.contains(rec.v)) { return false; }
 
@@ -46,7 +46,7 @@ class triangle : public hittable
 
             if(!ray_t.contains(t)) { return false; }
             
-            rec.t = t
+            rec.t = t;
             rec.p = r.at(t);
             rec.mat = mat;
             rec.set_face_normal(r, normal);
@@ -63,6 +63,6 @@ class triangle : public hittable
         vec3 normal;
         aabb bbox;
         shared_ptr<material> mat;
-}
+};
 
 #endif
