@@ -8,6 +8,7 @@
 #include "material.h"
 #include "quad.h"
 #include "sphere.h"
+#include "triangle.h"
 #include "texture.h"
 
 void bouncing_spheres()

@@ -23,9 +23,7 @@ class quad : public hittable
             bbox = aabb(bbox_diagonal1, bbox_diagonal2);
         }
 
-        aabb bounding_box() const override { return bbox; }
-
-        bool hit (const ray& r, interval ray_t, hit_record& rec) const override
+        bool hit(const ray& r, interval ray_t, hit_record& rec) const override
         {
             auto denom = dot(normal, r.direction());
 
@@ -59,6 +57,8 @@ class quad : public hittable
             rec.v = b;
             return true;
         }
+
+        aabb bounding_box() const override { return bbox; }
     
     private:
         point3 Q;
