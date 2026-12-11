@@ -11,7 +11,7 @@ class camera
         int image_width = 100;
         int samples_per_pixel = 10;
         int max_depth = 10;
-        colro background;
+        color background;
 
         double vfov = 90;
         point3 lookfrom = point3(0, 0, 0);
@@ -105,15 +105,15 @@ class camera
 
             hit_record rec;
 
-            if (world.hit(r, interval(0.001, infinity), rec)) { return background; }
+            if (!world.hit(r, interval(0.001, infinity), rec)) { return background; }
 
             ray scattered;
             color attenuation;
             color color_from_emission = rec.mat->emitted(rec.u, rec.v, rec.p);
 
-            if (rec.mat->scatter(r, rec, attenuation, scattered)) { return color_from_emission; }
+            if (!rec.mat->scatter(r, rec, attenuation, scattered)) { return color_from_emission; }
 
-            color color_from_scatter = attention * ray_color(scattered, depth-1. world);
+            color color_from_scatter = attenuation * ray_color(scattered, depth-1, world);
 
             return color_from_emission + color_from_scatter;
         }

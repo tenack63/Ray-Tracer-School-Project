@@ -1,4 +1,4 @@
-#ifindef PERLIN_H
+#ifndef PERLIN_H
 #define PERLIN_H
 
 class perlin
@@ -30,14 +30,14 @@ class perlin
             for (int di = 0; di < 2; di++)
                 for (int dj = 0; dj < 2; dj++)
                     for (int dk = 0; dk < 2; dk++)
-                    c[di][dj][dk] = randvec[perm_x[(i+di) & 255] ^ 
+                        c[di][dj][dk] = randvec[perm_x[(i+di) & 255] ^ 
                                         perm_y[(j+dj) & 255] ^ 
                                         perm_z[(k+dk) & 255]];
             
             return perlin_interp(c, u, v, w);
         }
 
-        double turb(const point37 p, int depth) const
+        double turb(const point3& p, int depth) const
         {
             auto accum = 0.0;
             auto temp_p = p;
@@ -55,7 +55,7 @@ class perlin
 
     private:
         static const int point_count = 256;
-        double randvec[point_count];
+        vec3 randvec[point_count];
         int perm_x[point_count];
         int perm_y[point_count];
         int perm_z[point_count];
@@ -78,7 +78,7 @@ class perlin
             }
         }
 
-        static double perlin_interp(double c[2][2][2], double u, double v, double w)
+        static double perlin_interp(const vec3 c[2][2][2], double u, double v, double w)
         {
             auto uu = u*u*(3-2*u);
             auto vv = v*v*(3-2*v);
@@ -93,7 +93,7 @@ class perlin
                         accum += (i*uu + (1-i)*(1-uu))
                            * (j*vv + (1-j)*(1-vv))
                            * (k*ww + (1-k)*(1-ww))
-                           * dot(c[i][j][k]), weight_v;
+                           * dot(c[i][j][k], weight_v);
                     }
             
             return accum;

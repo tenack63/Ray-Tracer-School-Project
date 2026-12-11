@@ -19,13 +19,13 @@ class quad : public hittable
         virtual void set_bounding_box()
         {
             auto bbox_diagonal1 = aabb(Q, Q + u + v);
-            auto bbox_diagonal2 = aabb(Q + u, Q + v):
+            auto bbox_diagonal2 = aabb(Q + u, Q + v);
             bbox = aabb(bbox_diagonal1, bbox_diagonal2);
         }
 
         aabb bounding_box() const override { return bbox; }
 
-        boot hit (const ray& r, interval ray_t, hit_record& rec) const override
+        bool hit (const ray& r, interval ray_t, hit_record& rec) const override
         {
             auto denom = dot(normal, r.direction());
 
@@ -51,7 +51,7 @@ class quad : public hittable
 
         virtual bool is_interior(double a, double b, hit_record& rec) const
         {
-            interval unit_interval = interval(0, 1)
+            interval unit_interval = interval(0, 1);
 
             if (!unit_interval.contains(a) || !unit_interval.contains(b)) { return false; }
 
@@ -61,7 +61,7 @@ class quad : public hittable
         }
     
     private:
-        point3 Q
+        point3 Q;
         vec3 u, v;
         vec3 w;
         shared_ptr<material> mat;

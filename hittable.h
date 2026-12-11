@@ -43,7 +43,7 @@ class translate : public hittable
 
         bool hit(const ray& r, interval ray_t, hit_record& rec) const override
         {
-            ray offset_r(r.origin - offset, r.direction(), r.time());
+            ray offset_r(r.origin() - offset, r.direction(), r.time());
 
             if (!object->hit(offset_r, ray_t, rec)) { return false; }
 
@@ -88,10 +88,10 @@ class rotate_y : public hittable
 
                         vec3 tester(newx, y, newz);
 
-                        for (int c = -; c < 3; c++)
+                        for (int c = 0; c < 3; c++)
                         {
-                            min[c] = std:fmin(min[c], tester[c]);
-                            max[c] = std:fmax(max[c], tester[c]);
+                            min[c] = std::fmin(min[c], tester[c]);
+                            max[c] = std::fmax(max[c], tester[c]);
                         }
                     }
                 }
@@ -114,7 +114,7 @@ class rotate_y : public hittable
                 (sin_theta * r.direction().x()) + (cos_theta * r.direction().z())
             );
 
-            ray rotatated_r(origin, direction, t.time());
+            ray rotatated_r(origin, direction, r.time());
 
             if (!object->hit(rotatated_r, ray_t, rec)) { return false; }
 
@@ -132,6 +132,9 @@ class rotate_y : public hittable
 
             return true;
         }
+
+        aabb bounding_box() const override { return bbox; }
+        
     private:
         shared_ptr<hittable> object;
         double sin_theta;
