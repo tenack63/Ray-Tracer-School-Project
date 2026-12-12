@@ -6,6 +6,7 @@
 #include "hittable.h"
 #include "hittable_list.h"
 #include "material.h"
+#include "obj_loader.h"
 #include "quad.h"
 #include "sphere.h"
 #include "triangle.h"
